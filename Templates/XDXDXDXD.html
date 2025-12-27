@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>XD AI Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="xd-header">
+            <h1>
+                <i class="fas fa-robot"></i>
+                IDK LOL XD AI GENERATOR
+                <i class="fas fa-laugh-beam"></i>
+            </h1>
+            <p class="xd-subtitle">XD XD XD XD XD XD XD XD XD XD XD XD XD XD XD</p>
+        </header>
+
+        <!-- Основное содержимое -->
+        <div class="main-content">
+            <!-- Левая панель - Ввод -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-keyboard panel-icon"></i> ВВЕДИТЕ ТЕКСТ</h2>
+                </div>
+                <div class="text-container">
+                    <form method="post">
+                        <textarea
+                            name="message"
+                            class="text-area"
+                            placeholder="I AM STUPID! (Just kidding, enter your text here...)"
+                            required>{{ user_text }}</textarea>
+                        <div class="char-counter">
+                            <span id="inputChars">0</span> chars
+                        </div>
+                </div>
+            </div>
+
+            <!-- Правая панель - Вывод -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-brain panel-icon"></i> ОТВЕТ ИИ</h2>
+                </div>
+                <div class="text-container">
+                    {% if recommendation %}
+                        <div class="output-area">{{ recommendation }}</div>
+                    {% else %}
+                        <div class="output-area">
+                            // AI response will appear here...
+                            // Enter text and click the button!
+                            // XD XD XD XD XD XD XD
+
+                            Waiting for input...
+                        </div>
+                    {% endif %}
+                    <div class="char-counter">
+                        <span id="outputChars">0</span> chars
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="button-container">
+            <button type="submit" class="xd-button">
+                <i class="fas fa-magic"></i>
+                LOOOOOOOOOOOOOOOOOOOOOOX
+                <i class="fas fa-bolt"></i>
+            </button>
+        </div>
+        </form>
+
+        <!-- Результат -->
+        {% if recommendation %}
+        <div class="result-container">
+            <h1 class="result-header">
+                <i class="fas fa-crown"></i>
+                LOX BEZ JIZNI PLAYET N OH ITO TI
+                <i class="fas fa-fire"></i>
+            </h1>
+            <div class="result-content">
+                {{ recommendation }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Анимация счетчика символов
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = document.querySelector('.text-area');
+            const outputArea = document.querySelector('.output-area');
+            const inputChars = document.getElementById('inputChars');
+            const outputChars = document.getElementById('outputChars');
+
+            // Для поля ввода
+            if (textarea && inputChars) {
+                // Начальное значение
+                inputChars.textContent = textarea.value.length;
+
+                // Обновление при вводе
+                textarea.addEventListener('input', function() {
+                    inputChars.textContent = this.value.length;
+                    // Анимация
+                    inputChars.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        inputChars.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }
+
+            // Для поля вывода
+            if (outputArea && outputChars) {
+                outputChars.textContent = outputArea.textContent.length;
+
+                // Обновление каждую секунду (на случай динамического изменения)
+                setInterval(() => {
+                    outputChars.textContent = outputArea.textContent.length;
+                }, 1000);
+            }
+
+            // Анимация кнопки
+            const button = document.querySelector('.xd-button');
+            if (button) {
+                button.addEventListener('mouseenter', function() {
+                    this.style.letterSpacing = '8px';
+                });
+
+                button.addEventListener('mouseleave', function() {
+                    this.style.letterSpacing = '4px';
+                });
+
+                // Эффект нажатия
+                button.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+
+                button.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+            }
+
+            // Анимация появления панелей
+            const panels = document.querySelectorAll('.panel');
+            panels.forEach((panel, index) => {
+                panel.style.opacity = '0';
+                panel.style.transform = 'translateY(50px)';
+
+                setTimeout(() => {
+                    panel.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    panel.style.opacity = '1';
+                    panel.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
